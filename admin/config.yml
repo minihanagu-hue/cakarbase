@@ -83,6 +83,7 @@ collections:
                   - { label: "造林 tree", value: "tree" }
                   - { label: "溪流 stream", value: "stream" }
                   - { label: "編織 craft", value: "craft" }
+                  - { label: "編織包 bag", value: "bag" }
                   - { label: "背簍 basket", value: "basket" }
                   - { label: "琉璃珠 beads", value: "beads" }
                   - { label: "參訪對話 visit", value: "visit" }
