@@ -81,7 +81,7 @@ collections:
     label: 遊程內容
     files:
       - name: tours
-        label: 三種遊程(依序為 山林踏查、文化工作坊、參訪交流)
+        label: 四種遊程(依序為 山林踏查、文化工作坊、參訪交流、一日遊程)
         file: content/tours.json
         format: json
         fields:
@@ -95,6 +95,15 @@ collections:
             fields:
               - { label: 名稱, name: name, widget: string }
               - { label: 簡介, name: sum, widget: text }
+              - label: 行程亮點(選填)
+                name: highlights
+                widget: list
+                required: false
+                label_singular: 亮點
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: 標題, name: title, widget: string }
+                  - { label: 說明, name: text, widget: text }
               - label: 行程節奏
                 name: steps
                 widget: list
@@ -108,3 +117,9 @@ collections:
               - { label: 適合對象, name: audience, widget: string, required: false }
               - { label: 集合地點, name: meet, widget: string, required: false }
               - { label: 費用, name: fee, widget: string, required: false, hint: "例:800 元／人" }
+              - label: 行前提醒(選填)
+                name: tips
+                widget: list
+                required: false
+                label_singular: 提醒
+                field: { label: 提醒, name: tip, widget: string }

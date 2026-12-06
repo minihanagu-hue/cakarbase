@@ -148,13 +148,16 @@ p{margin:0}
 .cal .note{font-size:.85rem;margin-top:.7rem;opacity:.85}
 
 /* ───────── 遊程體驗 ───────── */
-.tour-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-bottom:34px}
+.tour-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:34px}
 .paper{position:relative;isolation:isolate;padding:28px 30px 26px}
 .paper::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cream);box-shadow:inset 0 0 0 3.5px var(--ink);filter:url(#jq-rough);border-radius:6px 22px 8px 24px/24px 8px 22px 6px}
 .tour-body{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start;color:var(--ink)}
 .tour-body h3{font-size:1.5rem;margin-bottom:.3em}
 .tour-body>div>p{margin-bottom:1.2rem}
 .jq-tl>li b{color:var(--green-d)}
+.tour-extra h4{font-size:1.1rem;margin:1.6rem 0 .6rem}
+.tour-extra ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.45rem}
+.tour-extra li b{color:var(--green-d)}
 
 /* ───────── 四個共 ───────── */
 .gong{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 24px}
@@ -190,6 +193,7 @@ footer{background:#eadfc3 url(jq/backgrounds/plain-bg1-linen.webp) center/cover;
 .jq-grass{--grass:var(--green-d);margin-top:-1px;height:auto;aspect-ratio:1440/200}
 .totop{position:fixed;right:20px;bottom:20px;z-index:40}
 
+@media(max-width:1100px){.tour-cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){
   .hero .grid,.two,.news,.tour-body{grid-template-columns:1fr}
   .tour-cards,.info{grid-template-columns:1fr}
@@ -308,6 +312,7 @@ footer{background:#eadfc3 url(jq/backgrounds/plain-bg1-linen.webp) center/cover;
       <button type="button" class="jq-card" aria-pressed="true" style="--tone:#dce9c8" data-i="0"><span class="jq-card__medal"><span class="jq-ico i-trail"></span></span><span class="jq-card__badge">走山林</span><span class="jq-card__name">山林踏查</span><span class="jq-card__short">跟著長輩走進山林與造林地</span></button>
       <button type="button" class="jq-card" aria-pressed="false" style="--tone:#f4e4b0" data-i="1"><span class="jq-card__medal"><span class="jq-ico i-craft"></span></span><span class="jq-card__badge">動手做</span><span class="jq-card__name">文化工作坊</span><span class="jq-card__short">和長輩與青年一起動手學</span></button>
       <button type="button" class="jq-card" aria-pressed="false" style="--tone:#f2d9cb" data-i="2"><span class="jq-card__medal"><span class="jq-ico i-visit"></span></span><span class="jq-card__badge">去走訪</span><span class="jq-card__name">參訪交流</span><span class="jq-card__short">看看南迴夥伴怎麼經營土地</span></button>
+      <button type="button" class="jq-card" aria-pressed="false" style="--tone:#d6e4ec" data-i="3"><span class="jq-card__medal"><span class="jq-ico i-fire"></span></span><span class="jq-card__badge">一日遊</span><span class="jq-card__name">啦里吧部落走讀及文化體驗</span><span class="jq-card__short">過火、溪流走讀、共食與圍舞</span></button>
     </div>
     <div class="paper" data-theme="light" aria-live="polite">
       <div class="tour-body">
@@ -315,6 +320,7 @@ footer{background:#eadfc3 url(jq/backgrounds/plain-bg1-linen.webp) center/cover;
           <h3 id="tname">山林踏查</h3>
           <p id="tsum">跟著部落長輩走進山林與造林地，在腳步與對話之間，認識這片土地的地形、植物與生活的關係。</p>
           <ol class="jq-tl" id="tsteps"></ol>
+          <div class="tour-extra" id="textra"></div>
         </div>
         <dl class="jq-dl">
           <div><dt><span class="jq-ico i-clock"></span>時長</dt><dd id="t-duration">[時長]</dd></div>
@@ -393,7 +399,8 @@ const fmt=s=>{const p=ymd(s);return p?p.y+'.'+String(p.m).padStart(2,'0')+'.'+St
 let TOURS=[
  {name:"山林踏查",sum:"跟著部落長輩走進山林與造林地，在腳步與對話之間，認識這片土地的地形、植物與生活的關係。",steps:[{text:"基地集合，認識今天的帶路人與路線"},{text:"沿山徑踏查，途經造林地，前往啦里吧山三角點"},{text:"長輩分享山林裡的知識與故事"},{text:"回到基地共食，輪流說說今天的心得"}]},
  {name:"文化工作坊",sum:"與部落長輩和青年一起動手，把日常的技藝與知識學起來，帶一份成果回家。",steps:[{text:"基地集合，工作坊主題介紹：[工作坊主題]"},{text:"跟著長輩與青年動手做"},{text:"成果分享與共食"}]},
- {name:"參訪交流",sum:"走訪南迴一帶的夥伴與園區，了解不同團體如何守護、經營自己的土地與文化。",steps:[{text:"基地集合，說明今天的參訪對象：[參訪地點]"},{text:"前往參訪，聽夥伴分享他們的經驗"},{text:"回基地座談，把看到的帶回討論"}]}];
+ {name:"參訪交流",sum:"走訪南迴一帶的夥伴與園區，了解不同團體如何守護、經營自己的土地與文化。",steps:[{text:"基地集合，說明今天的參訪對象：[參訪地點]"},{text:"前往參訪，聽夥伴分享他們的經驗"},{text:"回基地座談，把看到的帶回討論"}]},
+ {"name":"啦里吧部落走讀及文化體驗","sum":"在台東縣達仁鄉台坂村的銀青共創基地，用一天的時間走進啦里吧部落：從過火除穢儀式開始，沿溪流走讀、巡禮部落農場、動手編繩，共享部落風味餐，最後以排灣族歌謠與圍舞收尾。","highlights":[{"title":"過火除穢儀式","text":"入部落前以七里香枝條過火，告知祖靈、迎接來客"},{"title":"溪流走讀・水之道","text":"從部落集水桶出發，沿梯步下至台啦橋放置魚筌，認識啦里吧溪、毛蟹復育基地，並上行探訪水源地，學習族人汲水與巡水路的傳統智慧，聆聽部落趣聞"},{"title":"榮美農場作物巡禮","text":"由部落姑姑介紹園區作物"},{"title":"基地導覽＋手作","text":"認識銀青共創基地與南迴藝術季，動手體驗編繩"},{"title":"共食餐桌","text":"徐家廚房部落風味餐，搭配說菜介紹"},{"title":"文化歡慶","text":"排灣族歌謠教唱與圍舞，交流分享後大合照賦歸"}],"steps":[{"time":"10:00–10:15","text":"抵達集合、部落介紹、過火除穢儀式"},{"time":"10:15–11:30","text":"分組體驗（溪流走讀／基地導覽＋編繩手作）"},{"time":"11:30–12:00","text":"兩組會合、休息準備用餐"},{"time":"12:00–13:30","text":"共食餐桌：部落風味餐與午間交流"},{"time":"13:30–14:30","text":"分組互換體驗"},{"time":"14:30–15:00","text":"歌謠教唱、圍舞、交流分享、大合照"}],"tips":["請攜帶：防曬、防蚊用品、雨具、好走防滑鞋；環保餐具與水杯協會備有，也歡迎自備","飲食禁忌或過敏請事先告知","溪流與水源路段有階梯及上坡，請留意腳步安全，隨時補充水分"],"duration":"10:00–15:00（約 5 小時）","people":"","audience":"團體（可分組輪流進行）","meet":"台東縣達仁鄉台坂村・銀青共創基地","fee":""}];
 const cards=[...document.querySelectorAll('#tourcards .jq-card')];
 const setdd=(id,v,d)=>{document.getElementById(id).textContent=v||d};
 function showTour(i){
@@ -404,6 +411,10 @@ function showTour(i){
   document.getElementById('tsteps').innerHTML=(t.steps||[]).map(x=>'<li><b>'+esc(x.time||'[時間]')+'</b>　'+esc(x.text)+'</li>').join('');
   setdd('t-duration',t.duration,'[時長]');setdd('t-people',t.people,'[人數]');setdd('t-audience',t.audience,'[適合對象]');
   setdd('t-meet',t.meet,'啦里吧部落基地');setdd('t-fee',t.fee,'[費用]');
+  const hl=(t.highlights||[]).filter(x=>x&&(x.title||x.text)),tp=(t.tips||[]).filter(Boolean);
+  document.getElementById('textra').innerHTML=
+    (hl.length?'<h4>行程亮點</h4><ul>'+hl.map(x=>'<li>'+(x.title?'<b>'+esc(x.title)+'</b>：':'')+esc(x.text)+'</li>').join('')+'</ul>':'')+
+    (tp.length?'<h4>行前提醒</h4><ul>'+tp.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'');
 }
 cards.forEach(c=>c.addEventListener('click',()=>showTour(+c.dataset.i)));
 showTour(0);
