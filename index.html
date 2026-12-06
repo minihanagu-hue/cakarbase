@@ -118,6 +118,10 @@ p{margin:0}
 .news{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;align-items:start}
 .news-list>a{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:.95rem .2rem;border-bottom:3.5px dotted rgba(29,26,23,.35);text-decoration:none;transition:transform .15s,background .15s}
 .news-list>a:hover{transform:translateX(5px);background:rgba(223,164,58,.18)}
+.news-list>a:not([href]){cursor:default}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:.6rem}.cal-nav h3{margin:0}.cal-nav button{font:inherit;font-weight:700;border:0;background:none;cursor:pointer;color:inherit;padding:.2rem .6rem;border-radius:8px}.cal-nav button:hover{background:rgba(29,26,23,.12)}
+.cal-list{list-style:none;margin:.5rem 0 0;padding:0;font-size:.9rem}.cal-list li{margin:.15rem 0}
+.news-list>p{padding:.95rem .2rem;opacity:.8}
 .news-list time{min-width:4.4rem;opacity:.75;font-size:.92rem}
 .news-list b{font-weight:700}
 .tag-ico{width:1.1em;height:1.1em;vertical-align:-.2em}
@@ -255,16 +259,16 @@ footer{background:#eadfc3 url(jq/backgrounds/plain-bg1-linen.webp) center/cover;
   <div class="wrap">
     <div class="sh"><h2 id="news-h">最新消息</h2><span>NEWS</span></div>
     <div class="news">
-      <div class="news-list">
+      <div class="news-list" id="newslist">
         <a href="#"><time>[日期]</time><span class="jq-tag jq-tag--notice"><i class="jq-ico tag-ico i-bird"></i> 公告</span><b>[消息標題]</b></a>
         <a href="#"><time>[日期]</time><span class="jq-tag jq-tag--event"><i class="jq-ico tag-ico i-fire"></i> 活動</span><b>[消息標題]</b></a>
         <a href="#"><time>[日期]</time><span class="jq-tag jq-tag--daily"><i class="jq-ico tag-ico i-millet"></i> 日常</span><b>[消息標題]</b></a>
         <a href="#"><time>[日期]</time><span class="jq-tag jq-tag--notice"><i class="jq-ico tag-ico i-bird"></i> 公告</span><b>[消息標題]</b></a>
       </div>
       <div class="cal">
-        <h3>11 月 活動月曆</h3>
-        <div class="jq-cal" id="cal" role="grid" aria-label="11 月活動月曆"></div>
-        <p class="note"><span class="jq-day is-event" style="display:inline-grid;width:1.3rem;vertical-align:middle" aria-hidden="true"></span> 活動日將標示於此 [待填]</p>
+        <div class="cal-nav"><button type="button" id="calprev" aria-label="上個月">‹</button><h3 id="calh">活動月曆</h3><button type="button" id="calnext" aria-label="下個月">›</button></div>
+        <div class="jq-cal" id="cal" role="grid" aria-label="活動月曆"></div>
+        <p class="note" id="calnote"><span class="jq-day is-event" style="display:inline-grid;width:1.3rem;vertical-align:middle" aria-hidden="true"></span> 活動日將標示於此</p>
       </div>
     </div>
   </div>
@@ -288,11 +292,11 @@ footer{background:#eadfc3 url(jq/backgrounds/plain-bg1-linen.webp) center/cover;
           <ol class="jq-tl" id="tsteps"></ol>
         </div>
         <dl class="jq-dl">
-          <div><dt><span class="jq-ico i-clock"></span>時長</dt><dd>[時長]</dd></div>
-          <div><dt><span class="jq-ico i-people"></span>人數</dt><dd>[人數]</dd></div>
-          <div><dt><span class="jq-ico i-heart"></span>適合</dt><dd>[適合對象]</dd></div>
-          <div><dt><span class="jq-ico i-flag"></span>集合</dt><dd>啦里吧部落基地</dd></div>
-          <div><dt><span class="jq-ico i-coin"></span>費用</dt><dd>[費用] ／ 人</dd></div>
+          <div><dt><span class="jq-ico i-clock"></span>時長</dt><dd id="t-duration">[時長]</dd></div>
+          <div><dt><span class="jq-ico i-people"></span>人數</dt><dd id="t-people">[人數]</dd></div>
+          <div><dt><span class="jq-ico i-heart"></span>適合</dt><dd id="t-audience">[適合對象]</dd></div>
+          <div><dt><span class="jq-ico i-flag"></span>集合</dt><dd id="t-meet">啦里吧部落基地</dd></div>
+          <div><dt><span class="jq-ico i-coin"></span>費用</dt><dd id="t-fee">[費用] ／ 人</dd></div>
         </dl>
       </div>
     </div>
@@ -318,7 +322,7 @@ footer{background:#eadfc3 url(jq/backgrounds/plain-bg1-linen.webp) center/cover;
   <div class="wrap">
     <div class="sh"><h2 id="diary-h">計畫日常</h2><span>DIARY</span></div>
     <p class="lead">先看看，大家在基地做些什麼。</p>
-    <ul class="jq-tl diary">
+    <ul class="jq-tl diary" id="diarylist">
       <li><article><div class="ph">[放入照片]</div><div><p class="meta">[日期]　<span class="jq-tag jq-tag--daily">山林</span></p><h3>造林地踏查心得</h3><p>[文章摘要]</p></div></article></li>
       <li><article><div class="ph">[放入照片]</div><div><p class="meta">[日期]　<span class="jq-tag jq-tag--daily">山林</span></p><h3>山林踏查：啦里吧山三角點</h3><p>[文章摘要]</p></div></article></li>
       <li><article><div class="ph">[放入照片]</div><div><p class="meta">[日期]　<span class="jq-tag jq-tag--gold">參訪</span></p><h3>南迴協會「嘉谷德灣園區」參訪行程</h3><p>[文章摘要]</p></div></article></li>
@@ -354,31 +358,74 @@ footer{background:#eadfc3 url(jq/backgrounds/plain-bg1-linen.webp) center/cover;
 <a class="jq-fab totop" href="#top" aria-label="回到頁首"><span class="jq-ico i-arrow-up"></span></a>
 
 <script>
-/* 遊程卡片 */
-const TOURS=[
- {name:"山林踏查",sum:"跟著部落長輩走進山林與造林地，在腳步與對話之間，認識這片土地的地形、植物與生活的關係。",items:["基地集合，認識今天的帶路人與路線","沿山徑踏查，途經造林地，前往啦里吧山三角點","長輩分享山林裡的知識與故事","回到基地共食，輪流說說今天的心得"]},
- {name:"文化工作坊",sum:"與部落長輩和青年一起動手，把日常的技藝與知識學起來，帶一份成果回家。",items:["基地集合，工作坊主題介紹：[工作坊主題]","跟著長輩與青年動手做","成果分享與共食"]},
- {name:"參訪交流",sum:"走訪南迴一帶的夥伴與園區，了解不同團體如何守護、經營自己的土地與文化。",items:["基地集合，說明今天的參訪對象：[參訪地點]","前往參訪，聽夥伴分享他們的經驗","回基地座談，把看到的帶回討論"]}];
-function showTour(i){
-  const t=TOURS[i];
-  document.querySelectorAll('#tourcards .jq-card').forEach((c,k)=>c.setAttribute('aria-pressed',k===i));
-  document.getElementById('tname').textContent=t.name;
-  document.getElementById('tsum').textContent=t.sum;
-  document.getElementById('tsteps').innerHTML=t.items.map(x=>'<li><b>[時間]</b>　'+x.replace(/</g,'&lt;')+'</li>').join('');
-}
-document.querySelectorAll('#tourcards .jq-card').forEach(c=>c.addEventListener('click',()=>showTour(+c.dataset.i)));
-showTour(0);
+/* ===== 內容由 content/*.json 讀取（後台 /admin 編輯）；讀不到時保留頁面內建預設 ===== */
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=n=>fetch('content/'+n+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>d.items||[]).catch(()=>null);
+const ymd=s=>{const m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s||'');return m?{y:+m[1],m:+m[2],d:+m[3]}:null};
+const fmt=s=>{const p=ymd(s);return p?p.y+'.'+String(p.m).padStart(2,'0')+'.'+String(p.d).padStart(2,'0'):''};
 
-/* 月曆：2026 年 11 月；活動日填進 EVENT_DAYS，例如 [7,14] */
-const EVENT_DAYS=[];
-(function(){
-  const el=document.getElementById('cal'),first=new Date(2026,10,1).getDay();
+/* 遊程 */
+let TOURS=[
+ {name:"山林踏查",sum:"跟著部落長輩走進山林與造林地，在腳步與對話之間，認識這片土地的地形、植物與生活的關係。",steps:[{text:"基地集合，認識今天的帶路人與路線"},{text:"沿山徑踏查，途經造林地，前往啦里吧山三角點"},{text:"長輩分享山林裡的知識與故事"},{text:"回到基地共食，輪流說說今天的心得"}]},
+ {name:"文化工作坊",sum:"與部落長輩和青年一起動手，把日常的技藝與知識學起來，帶一份成果回家。",steps:[{text:"基地集合，工作坊主題介紹：[工作坊主題]"},{text:"跟著長輩與青年動手做"},{text:"成果分享與共食"}]},
+ {name:"參訪交流",sum:"走訪南迴一帶的夥伴與園區，了解不同團體如何守護、經營自己的土地與文化。",steps:[{text:"基地集合，說明今天的參訪對象：[參訪地點]"},{text:"前往參訪，聽夥伴分享他們的經驗"},{text:"回基地座談，把看到的帶回討論"}]}];
+const cards=[...document.querySelectorAll('#tourcards .jq-card')];
+const setdd=(id,v,d)=>{document.getElementById(id).textContent=v||d};
+function showTour(i){
+  const t=TOURS[i]||TOURS[0];
+  cards.forEach((c,k)=>c.setAttribute('aria-pressed',k===i));
+  document.getElementById('tname').textContent=t.name;
+  document.getElementById('tsum').textContent=t.sum||'';
+  document.getElementById('tsteps').innerHTML=(t.steps||[]).map(x=>'<li><b>'+esc(x.time||'[時間]')+'</b>　'+esc(x.text)+'</li>').join('');
+  setdd('t-duration',t.duration,'[時長]');setdd('t-people',t.people,'[人數]');setdd('t-audience',t.audience,'[適合對象]');
+  setdd('t-meet',t.meet,'啦里吧部落基地');setdd('t-fee',t.fee,'[費用]');
+}
+cards.forEach(c=>c.addEventListener('click',()=>showTour(+c.dataset.i)));
+showTour(0);
+load('tours').then(a=>{if(!a||!a.length)return;TOURS=a;
+  cards.forEach((c,k)=>{if(a[k]){const n=c.querySelector('.jq-card__name');if(n)n.textContent=a[k].name}});
+  showTour(Math.max(0,cards.findIndex(c=>c.getAttribute('aria-pressed')==='true')))});
+
+/* 最新消息 */
+const NT={'公告':['notice','bird'],'活動':['event','fire'],'日常':['daily','millet']};
+load('news').then(a=>{if(!a)return;
+  const el=document.getElementById('newslist');
+  if(!a.length){el.innerHTML='<p>最新消息即將公布。</p>';return}
+  a.sort((x,y)=>String(y.date).localeCompare(String(x.date)));
+  el.innerHTML=a.map(n=>{const k=NT[n.type]||NT['公告'];
+    const href=/^(https?:\/\/|\/|#|[\w.-]+\.html)/.test(n.link||'')?' href="'+esc(n.link)+'"'+(/^https?:/.test(n.link)?' target="_blank" rel="noopener"':''):'';
+    return '<a'+href+'><time>'+esc(fmt(n.date))+'</time><span class="jq-tag jq-tag--'+k[0]+'"><i class="jq-ico tag-ico i-'+k[1]+'"></i> '+esc(n.type||'公告')+'</span><b>'+esc(n.title)+'</b></a>'}).join('')});
+
+/* 計畫日常 */
+load('diary').then(a=>{if(!a)return;
+  const el=document.getElementById('diarylist');
+  a.sort((x,y)=>String(y.date||'').localeCompare(String(x.date||'')));
+  el.innerHTML=a.map(n=>{
+    const ph=n.photo?'<div class="ph"><img src="'+esc(n.photo)+'" alt="'+esc(n.alt||n.title)+'" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover"></div>':'<div class="ph">[放入照片]</div>';
+    const tag=n.tag==='參訪'||n.tag==='工作坊'?'gold':'daily';
+    return '<li><article>'+ph+'<div><p class="meta">'+(n.date?esc(fmt(n.date))+'　':'')+'<span class="jq-tag jq-tag--'+tag+'">'+esc(n.tag||'日常')+'</span></p><h3>'+esc(n.title)+'</h3>'+(n.summary?'<p>'+esc(n.summary)+'</p>':'')+'</div></article></li>'}).join('')});
+
+/* 活動月曆 */
+let EVENTS=[];const now=new Date();let cy=now.getFullYear(),cm=now.getMonth()+1;
+function drawCal(){
+  const first=new Date(cy,cm-1,1).getDay(),days=new Date(cy,cm,0).getDate();
+  const ev=EVENTS.map(e=>({p:ymd(e.date),e})).filter(x=>x.p&&x.p.y===cy&&x.p.m===cm).sort((a,b)=>a.p.d-b.p.d);
+  const set=new Set(ev.map(x=>x.p.d));
   let h=['日','一','二','三','四','五','六'].map(d=>'<span class="jq-cal__h">'+d+'</span>').join('');
   for(let i=0;i<first;i++)h+='<span class="jq-day"></span>';
-  for(let d=1;d<=30;d++){const dow=(first+d-1)%7;
-    h+='<span class="jq-day'+(dow===0?' is-sun':'')+(EVENT_DAYS.includes(d)?' is-event':'')+'">'+d+'</span>';}
-  el.innerHTML=h;
-})();
+  for(let d=1;d<=days;d++){const dow=(first+d-1)%7;h+='<span class="jq-day'+(dow===0?' is-sun':'')+(set.has(d)?' is-event':'')+'">'+d+'</span>'}
+  document.getElementById('cal').innerHTML=h;
+  document.getElementById('calh').textContent=cy+' 年 '+cm+' 月 活動月曆';
+  document.getElementById('calnote').innerHTML=ev.length?'<ul class="cal-list">'+ev.map(x=>'<li><b>'+cm+'/'+x.p.d+'</b>　'+esc(x.e.title)+(x.e.note?'（'+esc(x.e.note)+'）':'')+'</li>').join('')+'</ul>':'本月暫無活動安排。';
+}
+const mv=n=>{cm+=n;if(cm<1){cm=12;cy--}if(cm>12){cm=1;cy++}drawCal()};
+document.getElementById('calprev').onclick=()=>mv(-1);document.getElementById('calnext').onclick=()=>mv(1);
+drawCal();
+load('events').then(a=>{if(!a)return;EVENTS=a;
+  const todayKey=now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate();
+  const up=a.map(e=>ymd(e.date)).filter(Boolean).map(p=>({p,k:p.y*10000+p.m*100+p.d})).filter(x=>x.k>=todayKey).sort((x,y)=>x.k-y.k)[0];
+  if(up){cy=up.p.y;cm=up.p.m}
+  drawCal()});
 </script>
 </body>
 </html>
