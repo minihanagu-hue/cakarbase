@@ -71,7 +71,38 @@ collections:
             summary: "{{fields.date}}　{{fields.title}}"
             fields:
               - { label: 日期, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: false, required: false }
-              - { label: 分類, name: tag, widget: select, options: [山林, 參訪, 工作坊, 日常], default: 日常 }
+              - { label: 分類, name: tag, widget: select, options: [山林, 造林, 溪流, 工作坊, 參訪, 文化體驗, 歌舞, 共食, 日常], default: 日常, hint: "每個分類有自己的圖示；沒放照片時會顯示郵票造型的分類圖示" }
+              - label: 圖示(選填)
+                name: icon
+                widget: select
+                required: false
+                hint: "留空就用分類的預設圖示；想換別的圖示再選"
+                options:
+                  - { label: "山徑 trail", value: "trail" }
+                  - { label: "山 mountain", value: "mountain" }
+                  - { label: "造林 tree", value: "tree" }
+                  - { label: "溪流 stream", value: "stream" }
+                  - { label: "編織 craft", value: "craft" }
+                  - { label: "背簍 basket", value: "basket" }
+                  - { label: "琉璃珠 beads", value: "beads" }
+                  - { label: "參訪對話 visit", value: "visit" }
+                  - { label: "火塘 fire", value: "fire" }
+                  - { label: "圍舞 dance", value: "dance" }
+                  - { label: "鼻笛 noseflute", value: "noseflute" }
+                  - { label: "百合花 lily", value: "lily" }
+                  - { label: "共享餐桌 gong-xiang", value: "gong-xiang" }
+                  - { label: "奇拿富 cinavu", value: "cinavu" }
+                  - { label: "陶壺 pot", value: "pot" }
+                  - { label: "小米 millet", value: "millet" }
+                  - { label: "芋頭 taro", value: "taro" }
+                  - { label: "薑 ginger", value: "ginger" }
+                  - { label: "竹筒飯 bamboo", value: "bamboo" }
+                  - { label: "山豬 boar", value: "boar" }
+                  - { label: "鳥 bird", value: "bird" }
+                  - { label: "家屋 house", value: "house" }
+                  - { label: "共學 gong-xue", value: "gong-xue" }
+                  - { label: "共作 gong-zuo", value: "gong-zuo" }
+                  - { label: "共創 gong-chuang", value: "gong-chuang" }
               - { label: 標題, name: title, widget: string }
               - { label: 摘要, name: summary, widget: text, required: false }
               - { label: 照片, name: photo, widget: image, required: false }

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="百合花" style="color:#1d1a17">
+<defs>
+<filter id="lily-f" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="117" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="4.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="124" result="g"/>
+<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -3.1" result="spk"/>
+<feComposite in="d" in2="spk" operator="in"/>
+</filter>
+<mask id="lily-m" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+<g fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-58 100 112)"><ellipse cx="100" cy="68" rx="14" ry="44"/></g><g transform="rotate(-29 100 112)"><ellipse cx="100" cy="68" rx="14" ry="44"/></g><g transform="rotate(0 100 112)"><ellipse cx="100" cy="68" rx="14" ry="44"/></g><g transform="rotate(29 100 112)"><ellipse cx="100" cy="68" rx="14" ry="44"/></g><g transform="rotate(58 100 112)"><ellipse cx="100" cy="68" rx="14" ry="44"/></g><ellipse cx="100" cy="112" rx="18" ry="13"/><path d="M100 120 C98 144 102 162 100 190" fill="none" stroke-width="7"/><path d="M100 172 C80 150 56 146 34 150 C56 160 76 168 100 176 Z"/><path d="M100 160 C122 140 146 134 168 138 C146 150 124 158 100 164 Z"/></g>
+<g fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-58 100 112)"><path d="M100 104 L100 44" fill="none" stroke-width="3"/></g><g transform="rotate(-29 100 112)"><path d="M100 104 L100 44" fill="none" stroke-width="3"/></g><g transform="rotate(0 100 112)"><path d="M100 104 L100 44" fill="none" stroke-width="3"/></g><g transform="rotate(29 100 112)"><path d="M100 104 L100 44" fill="none" stroke-width="3"/></g><g transform="rotate(58 100 112)"><path d="M100 104 L100 44" fill="none" stroke-width="3"/></g></g>
+</mask>
+</defs>
+<g filter="url(#lily-f)"><rect x="0" y="0" width="200" height="200" fill="currentColor" mask="url(#lily-m)"/></g>
+</svg>

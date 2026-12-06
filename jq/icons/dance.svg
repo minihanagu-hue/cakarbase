@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="圍舞歌謠" style="color:#1d1a17">
+<defs>
+<filter id="dance-f" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="74" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="4.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="81" result="g"/>
+<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -3.1" result="spk"/>
+<feComposite in="d" in2="spk" operator="in"/>
+</filter>
+<mask id="dance-m" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+<g fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><circle cx="46" cy="56" r="13"/><path d="M33 76 L59 76 L68 142 L24 142 Z"/><path d="M38 142 L36 168 M54 142 L56 168" fill="none" stroke-width="7"/><path d="M31 52 Q46 44 61 52" fill="none" stroke-width="6"/><g transform="rotate(18 50 44)"><path d="M50 44 C42 32 44 18 50 10 C56 18 58 32 50 44 Z"/></g><circle cx="100" cy="48" r="13"/><path d="M87 68 L113 68 L122 134 L78 134 Z"/><path d="M92 134 L90 160 M108 134 L110 160" fill="none" stroke-width="7"/><path d="M85 44 Q100 36 115 44" fill="none" stroke-width="6"/><g transform="rotate(18 104 36)"><path d="M104 36 C96 24 98 10 104 2 C110 10 112 24 104 36 Z"/></g><circle cx="154" cy="56" r="13"/><path d="M141 76 L167 76 L176 142 L132 142 Z"/><path d="M146 142 L144 168 M162 142 L164 168" fill="none" stroke-width="7"/><path d="M139 52 Q154 44 169 52" fill="none" stroke-width="6"/><g transform="rotate(18 158 44)"><path d="M158 44 C150 32 152 18 158 10 C164 18 166 32 158 44 Z"/></g><path d="M14 118 L36 84 M56 84 L74 112 L90 78 M110 78 L126 112 L144 84 M164 84 L186 118" fill="none" stroke-width="8"/></g>
+<g fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><path d="M29 116 l6 -6 l6 6 l6 -6 l6 6 l6 -6" fill="none" stroke-width="3.4"/><path d="M83 108 l6 -6 l6 6 l6 -6 l6 6 l6 -6" fill="none" stroke-width="3.4"/><path d="M137 116 l6 -6 l6 6 l6 -6 l6 6 l6 -6" fill="none" stroke-width="3.4"/></g>
+</mask>
+</defs>
+<g filter="url(#dance-f)"><rect x="0" y="0" width="200" height="200" fill="currentColor" mask="url(#dance-m)"/></g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="鼻笛" style="color:#1d1a17">
+<defs>
+<filter id="noseflute-f" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="102" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="4.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="109" result="g"/>
+<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -3.1" result="spk"/>
+<feComposite in="d" in2="spk" operator="in"/>
+</filter>
+<mask id="noseflute-m" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+<g transform="rotate(-32 100 105)"><g fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="78" width="160" height="24" rx="11"/><rect x="22" y="106" width="160" height="24" rx="11"/></g></g><g fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M20 52 C30 38 40 62 52 46" fill="none" stroke-width="6"/><path d="M36 26 C46 12 56 36 68 20" fill="none" stroke-width="6"/><circle cx="146" cy="40" r="9"/><path d="M154 40 V8 L170 16" fill="none" stroke-width="6"/></g>
+<g transform="rotate(-32 100 105)"><g fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><path d="M42 74 V134 M154 74 V134 M56 74 V134" fill="none" stroke-width="3.4"/><circle cx="88" cy="90" r="4.6" stroke="none"/><circle cx="88" cy="118" r="4.6" stroke="none"/><circle cx="106" cy="90" r="4.6" stroke="none"/><circle cx="106" cy="118" r="4.6" stroke="none"/><circle cx="124" cy="90" r="4.6" stroke="none"/><circle cx="124" cy="118" r="4.6" stroke="none"/></g></g>
+</mask>
+</defs>
+<g filter="url(#noseflute-f)"><rect x="0" y="0" width="200" height="200" fill="currentColor" mask="url(#noseflute-m)"/></g>
+</svg>
