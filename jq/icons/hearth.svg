@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="三石灶" style="color:#1d1a17">
+<defs>
+<filter id="hearth-f" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="151" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="4.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="158" result="g"/>
+<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -3.1" result="spk"/>
+<feComposite in="d" in2="spk" operator="in"/>
+</filter>
+<mask id="hearth-m" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+<g fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M18 180 C14 146 26 118 50 114 C72 116 80 146 76 180 Z"/><path d="M182 180 C186 146 174 118 150 114 C128 116 120 146 124 180 Z"/><ellipse cx="100" cy="176" rx="22" ry="10"/><path d="M100 128 C108 144 124 150 120 166 C118 176 110 180 100 180 C90 180 82 176 80 166 C78 152 94 146 100 128 Z"/><path d="M10 184 H190" fill="none" stroke-width="6"/><path d="M82 46 C76 36 88 28 82 16 M118 46 C112 36 124 28 118 16" fill="none" stroke-width="5"/></g>
+<g fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><path d="M40 60 H160 C164 96 146 120 100 122 C54 120 36 96 40 60 Z" stroke-width="8"/><rect x="32" y="50" width="136" height="16" rx="6" stroke-width="8"/><path d="M30 140 Q44 132 58 140 M142 140 Q156 132 170 140 M34 158 Q46 152 54 158 M146 158 Q154 152 166 158" fill="none" stroke-width="3.4"/><path d="M100 150 C104 158 110 162 108 170 C106 176 94 176 92 170 C90 162 98 158 100 150 Z" stroke="none"/></g>
+<g fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M40 60 H160 C164 96 146 120 100 122 C54 120 36 96 40 60 Z"/><rect x="32" y="50" width="136" height="16" rx="6"/></g>
+<g fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><path d="M56 86 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6" fill="none" stroke-width="3.4"/><path d="M36 66 H164" fill="none" stroke-width="2.6"/></g>
+</mask>
+</defs>
+<g filter="url(#hearth-f)"><rect x="0" y="0" width="200" height="200" fill="currentColor" mask="url(#hearth-m)"/></g>
+</svg>
