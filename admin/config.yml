@@ -34,6 +34,7 @@ collections:
               - { label: 類別, name: type, widget: select, options: [公告, 活動, 日常], default: 公告 }
               - { label: 標題, name: title, widget: string }
               - { label: 連結(選填), name: link, widget: string, required: false, hint: "點標題要前往的網址,可留空" }
+              - { label: 新增日期(選填), name: added, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: false, required: false, hint: "發布這則消息的日期。14 天內會顯示 NEW;留空則以消息日期計算" }
 
   - name: events
     label: 活動日曆
@@ -51,6 +52,7 @@ collections:
             fields:
               - { label: 日期, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
               - { label: 活動名稱, name: title, widget: string }
+              - { label: 新增日期(選填), name: added, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: false, required: false, hint: "發布這個活動的日期。14 天內會顯示 NEW;留空則以活動日期計算" }
               - { label: 說明(選填), name: note, widget: string, required: false }
 
   - name: diary

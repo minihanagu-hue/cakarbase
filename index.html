@@ -120,6 +120,16 @@ p{margin:0}
 .news-list>a:hover{transform:translateX(5px);background:rgba(223,164,58,.18)}
 .news-list>a:not([href]){cursor:default}
 .cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:.6rem}.cal-nav h3{margin:0}.cal-nav button{font:inherit;font-weight:700;border:0;background:none;cursor:pointer;color:inherit;padding:.2rem .6rem;border-radius:8px}.cal-nav button:hover{background:rgba(29,26,23,.12)}
+.new-badge{display:inline-block;margin-left:.45em;padding:.05em .45em;border-radius:99px;background:var(--red,#bf3f33);color:#fbf1dc;font:900 .62rem/1.5 var(--font-body,inherit);letter-spacing:.06em;vertical-align:.15em;animation:newpulse 2s ease-in-out infinite}
+@keyframes newpulse{50%{transform:scale(1.12)}}@media(prefers-reduced-motion:reduce){.new-badge{animation:none}}
+.jq-day.is-notice,.jq-day.is-daily{cursor:pointer;color:var(--ink)}
+.jq-day.is-notice::before,.jq-day.is-daily::before{content:"";position:absolute;inset:6%;z-index:-1;filter:url(#jq-rough);border-radius:50% 46% 52% 48%/47% 53% 47% 53%}
+.jq-day.is-notice::before{background:#9cc3d9}.jq-day.is-daily::before{background:#c3cf94}
+.jq-day.has-new::after{content:"";position:absolute;top:4%;right:8%;width:.55rem;height:.55rem;border-radius:50%;background:var(--red,#bf3f33);box-shadow:0 0 0 2px var(--paper,#efe6d2)}
+.cal-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;margin:.2rem 0 .4rem;font-size:.82rem}
+.cal-legend .lg{width:.8rem;height:.8rem;border-radius:50%;display:inline-block}.cal-legend .new-badge{margin-left:.3em}
+.lg--event{background:var(--ochre,#dfa43a)}.lg--notice{background:#9cc3d9}.lg--daily{background:#c3cf94}
+.cal-list a{color:inherit;text-decoration:underline dotted}
 .cal-list{list-style:none;margin:.5rem 0 0;padding:0;font-size:.9rem}.cal-list li{margin:.15rem 0}
 .news-list>p{padding:.95rem .2rem;opacity:.8}
 .news-list time{min-width:4.4rem;opacity:.75;font-size:.92rem}
@@ -268,7 +278,7 @@ footer{background:#eadfc3 url(jq/backgrounds/plain-bg1-linen.webp) center/cover;
       <div class="cal">
         <div class="cal-nav"><button type="button" id="calprev" aria-label="上個月">‹</button><h3 id="calh">活動月曆</h3><button type="button" id="calnext" aria-label="下個月">›</button></div>
         <div class="jq-cal" id="cal" role="grid" aria-label="活動月曆"></div>
-        <p class="note" id="calnote"><span class="jq-day is-event" style="display:inline-grid;width:1.3rem;vertical-align:middle" aria-hidden="true"></span> 活動日將標示於此</p>
+        <p class="note" id="calnote"><span class="jq-day is-event" style="display:inline-grid;width:1.3rem;vertical-align:middle" aria-hidden="true"></span> 活動、公告將標示於此</p>
       </div>
     </div>
   </div>
@@ -388,13 +398,24 @@ load('tours').then(a=>{if(!a||!a.length)return;TOURS=a;
 
 /* 最新消息 */
 const NT={'公告':['notice','bird'],'活動':['event','fire'],'日常':['daily','millet']};
+const NEW_DAYS=14;
+const dkey=p=>p?p.y*10000+p.m*100+p.d:0;
+const dnum=p=>Math.round(Date.UTC(p.y,p.m-1,p.d)/864e5);
+const today0=(()=>{const n=new Date();return Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)})();
+/* 「新增」：有填「新增日期」就用它，否則用消息日期；14 天內視為新 */
+const isNew=n=>{const p=ymd(n.added)||ymd(n.date);if(!p)return false;const g=today0-dnum(p);return g>=0&&g<=NEW_DAYS};
+const NEWBADGE='<span class="new-badge">NEW</span>';
+let NEWS=[];
 load('news').then(a=>{if(!a)return;
   const el=document.getElementById('newslist');
   if(!a.length){el.innerHTML='<p>最新消息即將公布。</p>';return}
-  a.sort((x,y)=>String(y.date).localeCompare(String(x.date)));
+  a.sort((x,y)=>String(y.date).localeCompare(String(x.date)));NEWS=a;
   el.innerHTML=a.map(n=>{const k=NT[n.type]||NT['公告'];
     const href=/^(https?:\/\/|\/|#|[\w.-]+\.html)/.test(n.link||'')?' href="'+esc(n.link)+'"'+(/^https?:/.test(n.link)?' target="_blank" rel="noopener"':''):'';
-    return '<a'+href+'><time>'+esc(fmt(n.date))+'</time><span class="jq-tag jq-tag--'+k[0]+'"><i class="jq-ico tag-ico i-'+k[1]+'"></i> '+esc(n.type||'公告')+'</span><b>'+esc(n.title)+'</b></a>'}).join('')});
+    return '<a'+href+'><time>'+esc(fmt(n.date))+'</time><span class="jq-tag jq-tag--'+k[0]+'"><i class="jq-ico tag-ico i-'+k[1]+'"></i> '+esc(n.type||'公告')+'</span><b>'+esc(n.title)+'</b>'+(isNew(n)?NEWBADGE:'')+'</a>'}).join('');
+  /* 活動／公告標到月曆 */
+  if(!EVENTS.length&&!window.__evLoaded)return;
+  mergeCal()});
 
 /* 計畫日常 */
 load('diary').then(a=>{if(!a)return;
@@ -405,27 +426,42 @@ load('diary').then(a=>{if(!a)return;
     const tag=n.tag==='參訪'||n.tag==='工作坊'?'gold':'daily';
     return '<li><article>'+ph+'<div><p class="meta">'+(n.date?esc(fmt(n.date))+'　':'')+'<span class="jq-tag jq-tag--'+tag+'">'+esc(n.tag||'日常')+'</span></p><h3>'+esc(n.title)+'</h3>'+(n.summary?'<p>'+esc(n.summary)+'</p>':'')+'</div></article></li>'}).join('')});
 
-/* 活動月曆 */
-let EVENTS=[];const now=new Date();let cy=now.getFullYear(),cm=now.getMonth()+1;
+/* 活動月曆：「活動日曆」＋「最新消息」的活動／公告／日常都標示；近期新增的加 NEW 記號 */
+let EVENTS=[],CAL=[];const now=new Date();let cy=now.getFullYear(),cm=now.getMonth()+1;
+const PRI={'活動':0,'公告':1,'日常':2},CLS={'活動':'is-event','公告':'is-notice','日常':'is-daily'};
+function mergeCal(){
+  CAL=EVENTS.map(e=>({p:ymd(e.date),type:'活動',title:e.title,note:e.note,link:'',nw:isNew(e)}))
+   .concat(NEWS.map(n=>({p:ymd(n.date),type:NT[n.type]?n.type:'公告',title:n.title,note:'',link:n.link||'',nw:isNew(n)})))
+   .filter(x=>x.p);
+  const todayKey=dkey({y:now.getFullYear(),m:now.getMonth()+1,d:now.getDate()});
+  const up=CAL.filter(x=>x.type!=='日常'&&dkey(x.p)>=todayKey).sort((x,y)=>dkey(x.p)-dkey(y.p))[0]
+        ||CAL.slice().sort((x,y)=>dkey(y.p)-dkey(x.p))[0];
+  if(up){cy=up.p.y;cm=up.p.m}
+  drawCal()}
 function drawCal(){
   const first=new Date(cy,cm-1,1).getDay(),days=new Date(cy,cm,0).getDate();
-  const ev=EVENTS.map(e=>({p:ymd(e.date),e})).filter(x=>x.p&&x.p.y===cy&&x.p.m===cm).sort((a,b)=>a.p.d-b.p.d);
-  const set=new Set(ev.map(x=>x.p.d));
+  const ev=CAL.filter(x=>x.p.y===cy&&x.p.m===cm).sort((a,b)=>a.p.d-b.p.d||PRI[a.type]-PRI[b.type]);
+  const byDay={};ev.forEach(x=>{(byDay[x.p.d]=byDay[x.p.d]||[]).push(x)});
   let h=['日','一','二','三','四','五','六'].map(d=>'<span class="jq-cal__h">'+d+'</span>').join('');
   for(let i=0;i<first;i++)h+='<span class="jq-day"></span>';
-  for(let d=1;d<=days;d++){const dow=(first+d-1)%7;h+='<span class="jq-day'+(dow===0?' is-sun':'')+(set.has(d)?' is-event':'')+'">'+d+'</span>'}
+  for(let d=1;d<=days;d++){const dow=(first+d-1)%7,L=byDay[d];
+    let c='jq-day'+(dow===0?' is-sun':''),t='';
+    if(L){const top=L.slice().sort((a,b)=>PRI[a.type]-PRI[b.type])[0];
+      c+=' '+CLS[top.type]+(L.some(x=>x.nw)?' has-new':'');
+      t=' title="'+esc(L.map(x=>x.type+'：'+x.title).join('\n'))+'"'}
+    h+='<span class="'+c+'"'+t+'>'+d+'</span>'}
   document.getElementById('cal').innerHTML=h;
   document.getElementById('calh').textContent=cy+' 年 '+cm+' 月 活動月曆';
-  document.getElementById('calnote').innerHTML=ev.length?'<ul class="cal-list">'+ev.map(x=>'<li><b>'+cm+'/'+x.p.d+'</b>　'+esc(x.e.title)+(x.e.note?'（'+esc(x.e.note)+'）':'')+'</li>').join('')+'</ul>':'本月暫無活動安排。';
+  const lg='<p class="cal-legend"><span class="lg lg--event"></span>活動<span class="lg lg--notice"></span>公告<span class="lg lg--daily"></span>日常<span class="new-badge">NEW</span>近期新增</p>';
+  document.getElementById('calnote').innerHTML=lg+(ev.length?'<ul class="cal-list">'+ev.map(x=>{
+    const t=esc(x.title)+(x.note?'（'+esc(x.note)+'）':'');
+    const a=/^https?:\/\//.test(x.link)?'<a href="'+esc(x.link)+'" target="_blank" rel="noopener">'+t+'</a>':t;
+    return '<li><b>'+cm+'/'+x.p.d+'</b>　<span class="jq-tag jq-tag--'+NT[x.type][0]+'">'+x.type+'</span> '+a+(x.nw?NEWBADGE:'')+'</li>'}).join('')+'</ul>':'<p>本月暫無活動或公告。</p>');
 }
 const mv=n=>{cm+=n;if(cm<1){cm=12;cy--}if(cm>12){cm=1;cy++}drawCal()};
 document.getElementById('calprev').onclick=()=>mv(-1);document.getElementById('calnext').onclick=()=>mv(1);
 drawCal();
-load('events').then(a=>{if(!a)return;EVENTS=a;
-  const todayKey=now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate();
-  const up=a.map(e=>ymd(e.date)).filter(Boolean).map(p=>({p,k:p.y*10000+p.m*100+p.d})).filter(x=>x.k>=todayKey).sort((x,y)=>x.k-y.k)[0];
-  if(up){cy=up.p.y;cm=up.p.m}
-  drawCal()});
+load('events').then(a=>{window.__evLoaded=true;EVENTS=a||[];mergeCal()});
 </script>
 </body>
 </html>
