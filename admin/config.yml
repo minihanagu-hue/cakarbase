@@ -87,7 +87,8 @@ collections:
                   - { label: "背簍 basket", value: "basket" }
                   - { label: "琉璃珠 beads", value: "beads" }
                   - { label: "參訪對話 visit", value: "visit" }
-                  - { label: "火塘 fire", value: "fire" }
+                  - { label: "篝火 fire", value: "fire" }
+                  - { label: "三石灶 hearth", value: "hearth" }
                   - { label: "圍舞 dance", value: "dance" }
                   - { label: "鼻笛 noseflute", value: "noseflute" }
                   - { label: "百合花 lily", value: "lily" }
