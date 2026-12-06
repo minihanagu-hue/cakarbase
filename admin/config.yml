@@ -91,7 +91,7 @@ collections:
                   - { label: "三石灶 hearth", value: "hearth" }
                   - { label: "圍舞 dance", value: "dance" }
                   - { label: "鼻笛 noseflute", value: "noseflute" }
-                  - { label: "百合花 lily", value: "lily" }
+                  - { label: "相思樹花 acacia", value: "acacia" }
                   - { label: "共享餐桌 gong-xiang", value: "gong-xiang" }
                   - { label: "齊納福 cinavu", value: "cinavu" }
                   - { label: "陶壺 pot", value: "pot" }
