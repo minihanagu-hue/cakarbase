@@ -120,6 +120,13 @@ p{margin:0}
 .news-list>a:hover{transform:translateX(5px);background:rgba(223,164,58,.18)}
 .news-list>a:not([href]){cursor:default}
 .cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:.6rem}.cal-nav h3{margin:0}.cal-nav button{font:inherit;font-weight:700;border:0;background:none;cursor:pointer;color:inherit;padding:.2rem .6rem;border-radius:8px}.cal-nav button:hover{background:rgba(29,26,23,.12)}
+.newsdlg{border:0;border-radius:14px;padding:1.4rem 1.6rem;max-width:min(32rem,92vw);background:#f6f2e7;color:#1d1a17;box-shadow:0 10px 40px rgba(0,0,0,.35);position:fixed}
+.newsdlg::backdrop{background:rgba(29,26,23,.55)}
+.newsdlg h3{margin:.3rem 0 .8rem;font-size:1.3rem}.nd-meta{margin:0;font-size:.9rem;opacity:.85}
+.nd-body{white-space:pre-wrap;line-height:1.8;margin:0 0 1rem}.nd-body:empty::before{content:"詳細內容即將公布。";opacity:.6}
+.nd-x{position:absolute;z-index:2;top:.4rem;right:.7rem;border:0;background:none;font-size:1.8rem;line-height:1;cursor:pointer;color:inherit}
+.nd-link{display:inline-block;padding:.5rem 1.1rem;border-radius:99px;background:#1d1a17;color:#efe6d2;text-decoration:none;font-weight:700}
+.news-list a{cursor:pointer}.cal-list .nd-open{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline dotted;cursor:pointer;text-align:left}
 .new-badge{display:inline-block;margin-left:.45em;padding:.05em .45em;border-radius:99px;background:var(--red,#bf3f33);color:#fbf1dc;font:900 .62rem/1.5 var(--font-body,inherit);letter-spacing:.06em;vertical-align:.15em;animation:newpulse 2s ease-in-out infinite}
 @keyframes newpulse{50%{transform:scale(1.12)}}@media(prefers-reduced-motion:reduce){.new-badge{animation:none}}
 .jq-day.is-notice,.jq-day.is-daily{cursor:pointer;color:var(--ink)}
@@ -284,6 +291,14 @@ footer{background:#eadfc3 url(jq/backgrounds/plain-bg1-linen.webp) center/cover;
   </div>
 </section>
 
+<dialog id="newsdlg" class="newsdlg" aria-labelledby="nd-title">
+  <button type="button" class="nd-x" id="nd-x" aria-label="關閉">×</button>
+  <p class="nd-meta"><time id="nd-date"></time> <span id="nd-tag"></span></p>
+  <h3 id="nd-title"></h3>
+  <div id="nd-body" class="nd-body"></div>
+  <p id="nd-act"></p>
+</dialog>
+
 <!-- 遊程體驗 -->
 <section class="sec sec--clay" id="tours" data-theme="dark" aria-labelledby="tours-h">
   <div class="wrap">
@@ -405,14 +420,25 @@ const today0=(()=>{const n=new Date();return Math.round(Date.UTC(n.getFullYear()
 /* 「新增」：有填「新增日期」就用它，否則用消息日期；14 天內視為新 */
 const isNew=n=>{const p=ymd(n.added)||ymd(n.date);if(!p)return false;const g=today0-dnum(p);return g>=0&&g<=NEW_DAYS};
 const NEWBADGE='<span class="new-badge">NEW</span>';
+const dlg=document.getElementById('newsdlg');
+function openDetail(n){
+  const k=NT[n.type]||NT['公告'];
+  document.getElementById('nd-date').textContent=fmt(n.date);
+  document.getElementById('nd-tag').innerHTML='<span class="jq-tag jq-tag--'+k[0]+'">'+esc(n.type||'公告')+'</span>';
+  document.getElementById('nd-title').textContent=n.title||'';
+  document.getElementById('nd-body').textContent=[n.body,n.note&&n.body?'':n.note].filter(Boolean).join('\n')||'';
+  document.getElementById('nd-act').innerHTML=/^https?:\/\//.test(n.link||'')?'<a class="nd-link" href="'+esc(n.link)+'" target="_blank" rel="noopener">前往相關網頁 ↗</a>':'';
+  dlg.showModal()}
+document.getElementById('nd-x').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 let NEWS=[];
 load('news').then(a=>{if(!a)return;
   const el=document.getElementById('newslist');
   if(!a.length){el.innerHTML='<p>最新消息即將公布。</p>';return}
   a.sort((x,y)=>String(y.date).localeCompare(String(x.date)));NEWS=a;
-  el.innerHTML=a.map(n=>{const k=NT[n.type]||NT['公告'];
-    const href=/^(https?:\/\/|\/|#|[\w.-]+\.html)/.test(n.link||'')?' href="'+esc(n.link)+'"'+(/^https?:/.test(n.link)?' target="_blank" rel="noopener"':''):'';
-    return '<a'+href+'><time>'+esc(fmt(n.date))+'</time><span class="jq-tag jq-tag--'+k[0]+'"><i class="jq-ico tag-ico i-'+k[1]+'"></i> '+esc(n.type||'公告')+'</span><b>'+esc(n.title)+'</b>'+(isNew(n)?NEWBADGE:'')+'</a>'}).join('');
+  el.innerHTML=a.map((n,i)=>{const k=NT[n.type]||NT['公告'];
+    return '<a href="#" role="button" data-i="'+i+'"><time>'+esc(fmt(n.date))+'</time><span class="jq-tag jq-tag--'+k[0]+'"><i class="jq-ico tag-ico i-'+k[1]+'"></i> '+esc(n.type||'公告')+'</span><b>'+esc(n.title)+'</b>'+(isNew(n)?NEWBADGE:'')+'</a>'}).join('');
+  el.onclick=e=>{const t=e.target.closest('a[data-i]');if(!t)return;e.preventDefault();openDetail(NEWS[+t.dataset.i])};
   /* 活動／公告標到月曆 */
   if(!EVENTS.length&&!window.__evLoaded)return;
   mergeCal()});
@@ -430,8 +456,8 @@ load('diary').then(a=>{if(!a)return;
 let EVENTS=[],CAL=[];const now=new Date();let cy=now.getFullYear(),cm=now.getMonth()+1;
 const PRI={'活動':0,'公告':1,'日常':2},CLS={'活動':'is-event','公告':'is-notice','日常':'is-daily'};
 function mergeCal(){
-  CAL=EVENTS.map(e=>({p:ymd(e.date),type:'活動',title:e.title,note:e.note,link:'',nw:isNew(e)}))
-   .concat(NEWS.map(n=>({p:ymd(n.date),type:NT[n.type]?n.type:'公告',title:n.title,note:'',link:n.link||'',nw:isNew(n)})))
+  CAL=EVENTS.map(e=>({p:ymd(e.date),type:'活動',title:e.title,note:e.note,link:'',nw:isNew(e),src:e}))
+   .concat(NEWS.map(n=>({p:ymd(n.date),type:NT[n.type]?n.type:'公告',title:n.title,note:'',link:n.link||'',nw:isNew(n),src:n})))
    .filter(x=>x.p);
   const todayKey=dkey({y:now.getFullYear(),m:now.getMonth()+1,d:now.getDate()});
   const up=CAL.filter(x=>x.type!=='日常'&&dkey(x.p)>=todayKey).sort((x,y)=>dkey(x.p)-dkey(y.p))[0]
@@ -455,10 +481,11 @@ function drawCal(){
   const lg='<p class="cal-legend"><span class="lg lg--event"></span>活動<span class="lg lg--notice"></span>公告<span class="lg lg--daily"></span>日常<span class="new-badge">NEW</span>近期新增</p>';
   document.getElementById('calnote').innerHTML=lg+(ev.length?'<ul class="cal-list">'+ev.map(x=>{
     const t=esc(x.title)+(x.note?'（'+esc(x.note)+'）':'');
-    const a=/^https?:\/\//.test(x.link)?'<a href="'+esc(x.link)+'" target="_blank" rel="noopener">'+t+'</a>':t;
+    const a='<button type="button" class="nd-open" data-k="'+CAL.indexOf(x)+'">'+t+'</button>';
     return '<li><b>'+cm+'/'+x.p.d+'</b>　<span class="jq-tag jq-tag--'+NT[x.type][0]+'">'+x.type+'</span> '+a+(x.nw?NEWBADGE:'')+'</li>'}).join('')+'</ul>':'<p>本月暫無活動或公告。</p>');
 }
 const mv=n=>{cm+=n;if(cm<1){cm=12;cy--}if(cm>12){cm=1;cy++}drawCal()};
+document.getElementById('calnote').onclick=e=>{const t=e.target.closest('.nd-open');if(t){const x=CAL[+t.dataset.k];openDetail(Object.assign({},x.src,{type:x.type,date:x.src.date}))}};
 document.getElementById('calprev').onclick=()=>mv(-1);document.getElementById('calnext').onclick=()=>mv(1);
 drawCal();
 load('events').then(a=>{window.__evLoaded=true;EVENTS=a||[];mergeCal()});

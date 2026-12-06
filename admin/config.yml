@@ -33,7 +33,8 @@ collections:
               - { label: 日期, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
               - { label: 類別, name: type, widget: select, options: [公告, 活動, 日常], default: 公告 }
               - { label: 標題, name: title, widget: string }
-              - { label: 連結(選填), name: link, widget: string, required: false, hint: "點標題要前往的網址,可留空" }
+              - { label: 詳細內容(選填), name: body, widget: text, required: false, hint: "點開消息後顯示的完整說明(時間、地點、報名方式等),可換行" }
+              - { label: 相關連結(選填), name: link, widget: string, required: false, hint: "詳細視窗裡會出現「前往相關網頁」按鈕,可留空" }
               - { label: 新增日期(選填), name: added, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: false, required: false, hint: "發布這則消息的日期。14 天內會顯示 NEW;留空則以消息日期計算" }
 
   - name: events
@@ -53,7 +54,7 @@ collections:
               - { label: 日期, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
               - { label: 活動名稱, name: title, widget: string }
               - { label: 新增日期(選填), name: added, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: false, required: false, hint: "發布這個活動的日期。14 天內會顯示 NEW;留空則以活動日期計算" }
-              - { label: 說明(選填), name: note, widget: string, required: false }
+              - { label: 說明(選填), name: note, widget: text, required: false, hint: "點開活動後顯示的詳細說明" }
 
   - name: diary
     label: 計畫日常
