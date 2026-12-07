@@ -7,8 +7,8 @@
   --fg:var(--ink);                 /* 頁面文字色 */
   --btn-bg:var(--ink); --btn-fg:var(--paper);   /* 主按鈕：深底淺字 */
   --btn-shadow:var(--ochre);       /* 錯版偏移色 */
-  --font-brush:"Yuji Boku","Zen Maru Gothic","Noto Serif TC","Noto Serif CJK TC",serif;
-  --font-body:"Zen Maru Gothic","Noto Sans TC","Noto Sans CJK TC",sans-serif;
+  --font-brush:"Iansui","Noto Serif TC","Noto Serif CJK TC",serif;
+  --font-body:"Chiron GoRound TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;
 }
 [data-theme="dark"]{ --fg:var(--paper); --btn-bg:var(--paper); --btn-fg:var(--ink); --btn-shadow:var(--clay); }
 
