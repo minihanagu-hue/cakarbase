@@ -162,6 +162,7 @@ p{margin:0}
 
 /* ───────── 遊程體驗 ───────── */
 .tour-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:34px}
+.tour-group{margin:0 0 14px;font-family:var(--font-brush);font-size:1.25rem}
 .paper{position:relative;isolation:isolate;padding:28px 30px 26px}
 .paper::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cream);box-shadow:inset 0 0 0 3.5px var(--ink);filter:url(#jq-rough);border-radius:6px 22px 8px 24px/24px 8px 22px 6px}
 .tour-body{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start;color:var(--ink)}
@@ -328,18 +329,26 @@ footer{background:#eadfc3 url(jq/backgrounds/plain-bg1-linen.webp) center/cover;
 <section class="sec sec--clay" id="tours" data-theme="dark" aria-labelledby="tours-h">
   <div class="wrap">
     <div class="sh"><h2 id="tours-h">遊程體驗</h2><span>PROGRAM</span></div>
-    <p class="lead">點選下方卡片，查看各類體驗的內容與節奏。時間、費用等細節請依實際安排填入。</p>
-    <div class="tour-cards" role="group" aria-label="選擇遊程類型" id="tourcards">
-      <button type="button" class="jq-card" aria-pressed="true" style="--tone:#dce9c8" data-i="0"><span class="jq-card__medal"><span class="jq-ico i-trail"></span></span><span class="jq-card__badge">走山林</span><span class="jq-card__name">山林踏查</span><span class="jq-card__short">跟著長輩走進山林與造林地</span></button>
-      <button type="button" class="jq-card" aria-pressed="false" style="--tone:#f4e4b0" data-i="1"><span class="jq-card__medal"><span class="jq-ico i-craft"></span></span><span class="jq-card__badge">動手做</span><span class="jq-card__name">文化工作坊</span><span class="jq-card__short">和長輩與青年一起動手學</span></button>
-      <button type="button" class="jq-card" aria-pressed="false" style="--tone:#f2d9cb" data-i="2"><span class="jq-card__medal"><span class="jq-ico i-visit"></span></span><span class="jq-card__badge">去走訪</span><span class="jq-card__name">參訪交流</span><span class="jq-card__short">看看南迴夥伴怎麼經營土地</span></button>
-      <button type="button" class="jq-card" aria-pressed="false" style="--tone:#d6e4ec" data-i="3"><span class="jq-card__medal"><span class="jq-ico i-fire"></span></span><span class="jq-card__badge">一日遊</span><span class="jq-card__name">啦里吧部落走讀及文化體驗</span><span class="jq-card__short">過火、溪流走讀、共食與圍舞</span></button>
+    <p class="lead">點選下方卡片，查看各遊程與導覽的內容與節奏。時間、費用等細節請依實際安排填入。</p>
+    <div id="tourcards">
+    <h3 class="tour-group">遊程路線</h3>
+    <div class="tour-cards" role="group" aria-label="遊程路線">
+      <button type="button" class="jq-card" aria-pressed="true" style="--tone:#f2d9cb" data-i="0"><span class="jq-card__medal"><span class="jq-ico i-house"></span></span><span class="jq-card__badge">走部落</span><span class="jq-card__name">部落斜坡走讀</span><span class="jq-card__short">沿著斜坡走進部落</span></button>
+      <button type="button" class="jq-card" aria-pressed="false" style="--tone:#d6e4ec" data-i="1"><span class="jq-card__medal"><span class="jq-ico i-stream"></span></span><span class="jq-card__badge">走溪流</span><span class="jq-card__name">溪流走讀・水之道</span><span class="jq-card__short">溪流、魚筌與水源地</span></button>
+      <button type="button" class="jq-card" aria-pressed="false" style="--tone:#dce9c8" data-i="2"><span class="jq-card__medal"><span class="jq-ico i-tree"></span></span><span class="jq-card__badge">進森林</span><span class="jq-card__name">森入奇境．造林地尋寶</span><span class="jq-card__short">到造林地尋寶</span></button>
+      <button type="button" class="jq-card" aria-pressed="false" style="--tone:#f4e4b0" data-i="3"><span class="jq-card__medal"><span class="jq-ico i-fire"></span></span><span class="jq-card__badge">一日遊</span><span class="jq-card__name">啦里吧部落走讀及文化體驗</span><span class="jq-card__short">過火、溪流走讀、共食與圍舞</span></button>
+    </div>
+    <h3 class="tour-group">其他導覽</h3>
+    <div class="tour-cards" role="group" aria-label="其他導覽">
+      <button type="button" class="jq-card" aria-pressed="false" style="--tone:#e6dcef" data-i="4"><span class="jq-card__medal"><span class="jq-ico i-visit"></span></span><span class="jq-card__badge">導覽</span><span class="jq-card__name">基地導覽</span><span class="jq-card__short">認識銀青共創基地</span></button>
+      <button type="button" class="jq-card" aria-pressed="false" style="--tone:#f6dfe6" data-i="5"><span class="jq-card__medal"><span class="jq-ico i-craft"></span></span><span class="jq-card__badge">作品導覽</span><span class="jq-card__name">南迴藝術季-冀．翼作品導覽</span><span class="jq-card__short">南迴藝術季作品導覽</span></button>
+    </div>
     </div>
     <div class="paper" data-theme="light" aria-live="polite">
       <div class="tour-body">
         <div>
-          <h3 id="tname">山林踏查</h3>
-          <p id="tsum">跟著部落長輩走進山林與造林地，在腳步與對話之間，認識這片土地的地形、植物與生活的關係。</p>
+          <h3 id="tname">部落斜坡走讀</h3>
+          <p id="tsum"></p>
           <ol class="jq-tl" id="tsteps"></ol>
           <div class="tour-extra" id="textra"></div>
         </div>
@@ -394,7 +403,7 @@ footer{background:#eadfc3 url(jq/backgrounds/plain-bg1-linen.webp) center/cover;
     </div>
     <div class="info">
       <div><h3><span class="jq-ico i-pin"></span>基地位置</h3><p>地圖座標：<span id="coord">22.478499, 120.912261</span>（台東縣達仁鄉台坂村）</p><p>交通方式：[自駕、火車轉接駁等說明]</p><a class="jq-link" href="https://maps.app.goo.gl/QJ3E6f3ZwiHrjTTm6" target="_blank" rel="noopener">在 Google 地圖開啟 <span class="jq-ico i-external"></span></a></div>
-      <div><h3><span class="jq-ico i-basket"></span>行前小提醒</h3><p>山林踏查建議穿著排汗衣物與止滑鞋，攜帶飲水與防曬用品，並依天氣準備雨具。</p><p>進入部落前的禮儀說明：[請由部落填寫]</p></div>
+      <div><h3><span class="jq-ico i-basket"></span>行前小提醒</h3><p>走讀路線建議穿著排汗衣物與止滑鞋，攜帶飲水與防曬用品，並依天氣準備雨具。</p><p>進入部落前的禮儀說明：[請由部落填寫]</p></div>
       <div><h3><span class="jq-ico i-chat"></span>聯絡我們</h3><p>LINE：[LINE ID]</p><p>電話：[電話]</p><p>信箱：[信箱]</p></div>
     </div>
     <div class="row" style="justify-content:center;margin-top:44px"><a class="jq-btn jq-btn--red" href="#top">我要報名 <span class="jq-ico i-arrow-right"></span></a></div>
@@ -417,11 +426,7 @@ const ymd=s=>{const m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s||'');return m?{y:+m[
 const fmt=s=>{const p=ymd(s);return p?p.y+'.'+String(p.m).padStart(2,'0')+'.'+String(p.d).padStart(2,'0'):''};
 
 /* 遊程 */
-let TOURS=[
- {name:"山林踏查",sum:"跟著部落長輩走進山林與造林地，在腳步與對話之間，認識這片土地的地形、植物與生活的關係。",steps:[{text:"基地集合，認識今天的帶路人與路線"},{text:"沿山徑踏查，途經造林地，前往啦里吧山三角點"},{text:"長輩分享山林裡的知識與故事"},{text:"回到基地共食，輪流說說今天的心得"}]},
- {name:"文化工作坊",sum:"與部落長輩和青年一起動手，把日常的技藝與知識學起來，帶一份成果回家。",steps:[{text:"基地集合，工作坊主題介紹：[工作坊主題]"},{text:"跟著長輩與青年動手做"},{text:"成果分享與共食"}]},
- {name:"參訪交流",sum:"走訪南迴一帶的夥伴與園區，了解不同團體如何守護、經營自己的土地與文化。",steps:[{text:"基地集合，說明今天的參訪對象：[參訪地點]"},{text:"前往參訪，聽夥伴分享他們的經驗"},{text:"回基地座談，把看到的帶回討論"}]},
- {"name":"啦里吧部落走讀及文化體驗","sum":"在台東縣達仁鄉台坂村的銀青共創基地，用一天的時間走進啦里吧部落：從過火除穢儀式開始，沿溪流走讀、巡禮部落農場、動手編繩，共享部落風味餐，最後以排灣族歌謠與圍舞收尾。","highlights":[{"title":"過火除穢儀式","text":"入部落前以七里香枝條過火，告知祖靈、迎接來客"},{"title":"溪流走讀・水之道","text":"從部落集水桶出發，沿梯步下至台啦橋放置魚筌，認識啦里吧溪、毛蟹復育基地，並上行探訪水源地，學習族人汲水與巡水路的傳統智慧，聆聽部落趣聞"},{"title":"榮美農場作物巡禮","text":"由部落姑姑介紹園區作物"},{"title":"基地導覽＋手作","text":"認識銀青共創基地與南迴藝術季，動手體驗編繩"},{"title":"共食餐桌","text":"徐家廚房部落風味餐，搭配說菜介紹"},{"title":"文化歡慶","text":"排灣族歌謠教唱與圍舞，交流分享後大合照賦歸"}],"steps":[{"time":"10:00–10:15","text":"抵達集合、部落介紹、過火除穢儀式"},{"time":"10:15–11:30","text":"分組體驗（溪流走讀／基地導覽＋編繩手作）"},{"time":"11:30–12:00","text":"兩組會合、休息準備用餐"},{"time":"12:00–13:30","text":"共食餐桌：部落風味餐與午間交流"},{"time":"13:30–14:30","text":"分組互換體驗"},{"time":"14:30–15:00","text":"歌謠教唱、圍舞、交流分享、大合照"}],"tips":["請攜帶：防曬、防蚊用品、雨具、好走防滑鞋；環保餐具與水杯協會備有，也歡迎自備","飲食禁忌或過敏請事先告知","溪流與水源路段有階梯及上坡，請留意腳步安全，隨時補充水分"],"duration":"10:00–15:00（約 5 小時）","people":"","audience":"團體（可分組輪流進行）","meet":"台東縣達仁鄉台坂村・銀青共創基地","fee":""}];
+let TOURS=[{"name": "部落斜坡走讀", "sum": "[部落斜坡走讀的簡介，請補上]", "steps": [{"time": "", "text": "基地集合，認識今天的帶路人與路線"}, {"time": "", "text": "[行程內容，請補上]"}], "duration": "", "people": "", "audience": "", "meet": "台東縣達仁鄉台坂村・銀青共創基地", "fee": ""}, {"name": "溪流走讀・水之道", "sum": "從部落集水桶出發，沿梯步下至台啦橋放置魚筌，認識啦里吧溪、毛蟹復育基地，並上行探訪水源地，學習族人汲水與巡水路的傳統智慧，聆聽部落趣聞。", "steps": [{"time": "", "text": "基地集合，從部落集水桶出發"}, {"time": "", "text": "沿梯步下至台啦橋放置魚筌，認識啦里吧溪與毛蟹復育基地"}, {"time": "", "text": "上行探訪水源地，學習汲水與巡水路的傳統智慧"}], "duration": "", "people": "", "audience": "", "meet": "台東縣達仁鄉台坂村・銀青共創基地", "fee": "", "tips": ["溪流與水源路段有階梯及上坡，請留意腳步安全，隨時補充水分"]}, {"name": "森入奇境．造林地尋寶", "sum": "[森入奇境．造林地尋寶的簡介，請補上]", "steps": [{"time": "", "text": "基地集合，認識今天的帶路人與路線"}, {"time": "", "text": "[行程內容，請補上]"}], "duration": "", "people": "", "audience": "", "meet": "台東縣達仁鄉台坂村・銀青共創基地", "fee": ""}, {"name": "啦里吧部落走讀及文化體驗", "sum": "在台東縣達仁鄉台坂村的銀青共創基地，用一天的時間走進啦里吧部落：從過火除穢儀式開始，沿溪流走讀、巡禮部落農場、動手編繩，共享部落風味餐，最後以排灣族歌謠與圍舞收尾。", "highlights": [{"title": "過火除穢儀式", "text": "入部落前以七里香枝條過火，告知祖靈、迎接來客"}, {"title": "溪流走讀・水之道", "text": "從部落集水桶出發，沿梯步下至台啦橋放置魚筌，認識啦里吧溪、毛蟹復育基地，並上行探訪水源地，學習族人汲水與巡水路的傳統智慧，聆聽部落趣聞"}, {"title": "榮美農場作物巡禮", "text": "由部落姑姑介紹園區作物"}, {"title": "基地導覽＋手作", "text": "認識銀青共創基地與南迴藝術季，動手體驗編繩"}, {"title": "共食餐桌", "text": "徐家廚房部落風味餐，搭配說菜介紹"}, {"title": "文化歡慶", "text": "排灣族歌謠教唱與圍舞，交流分享後大合照賦歸"}], "steps": [{"time": "10:00–10:15", "text": "抵達集合、部落介紹、過火除穢儀式"}, {"time": "10:15–11:30", "text": "分組體驗（溪流走讀／基地導覽＋編繩手作）"}, {"time": "11:30–12:00", "text": "兩組會合、休息準備用餐"}, {"time": "12:00–13:30", "text": "共食餐桌：部落風味餐與午間交流"}, {"time": "13:30–14:30", "text": "分組互換體驗"}, {"time": "14:30–15:00", "text": "歌謠教唱、圍舞、交流分享、大合照"}], "tips": ["請攜帶：防曬、防蚊用品、雨具、好走防滑鞋；環保餐具與水杯協會備有，也歡迎自備", "飲食禁忌或過敏請事先告知", "溪流與水源路段有階梯及上坡，請留意腳步安全，隨時補充水分"], "duration": "10:00–15:00（約 5 小時）", "people": "", "audience": "團體（可分組輪流進行）", "meet": "台東縣達仁鄉台坂村・銀青共創基地", "fee": ""}, {"name": "基地導覽", "sum": "認識銀青共創基地：這裡的故事、空間與正在發生的事。", "steps": [{"time": "", "text": "[導覽內容，請補上]"}], "duration": "", "people": "", "audience": "", "meet": "台東縣達仁鄉台坂村・銀青共創基地", "fee": ""}, {"name": "南迴藝術季-冀．翼作品導覽", "sum": "[南迴藝術季-冀．翼作品導覽的簡介，請補上]", "steps": [{"time": "", "text": "[導覽內容，請補上]"}], "duration": "", "people": "", "audience": "", "meet": "台東縣達仁鄉台坂村・銀青共創基地", "fee": ""}];
 const cards=[...document.querySelectorAll('#tourcards .jq-card')];
 const setdd=(id,v,d)=>{document.getElementById(id).textContent=v||d};
 function showTour(i){

@@ -114,7 +114,7 @@ collections:
     label: 遊程內容
     files:
       - name: tours
-        label: 四種遊程(依序為 山林踏查、文化工作坊、參訪交流、一日遊程)
+        label: 遊程與導覽(依序為 部落斜坡走讀、溪流走讀・水之道、森入奇境．造林地尋寶、一日遊程、基地導覽、南迴藝術季-冀．翼作品導覽)
         file: content/tours.json
         format: json
         fields:
