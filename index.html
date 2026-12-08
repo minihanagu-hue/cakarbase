@@ -103,7 +103,7 @@ p{margin:0}
 .sh h2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.32em;background:var(--ochre);
   -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><path d='M2 12 C30 4 60 16 100 9 C140 3 170 14 198 7 L198 13 C170 19 140 9 100 15 C60 20 30 10 2 17 Z'/></svg>") 0 0/100% 100% no-repeat;
   mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><path d='M2 12 C30 4 60 16 100 9 C140 3 170 14 198 7 L198 13 C170 19 140 9 100 15 C60 20 30 10 2 17 Z'/></svg>") 0 0/100% 100% no-repeat}
-.sh span{font:700 .85rem var(--font-body);letter-spacing:.3em;opacity:.7}
+.sh span{font:700 .85rem var(--font-body);letter-spacing:.3em;opacity:.85}
 .lead{max-width:44em;margin-bottom:1.6rem;letter-spacing:.03em}
 
 /* ───────── 主視覺 ───────── */
@@ -120,7 +120,7 @@ p{margin:0}
 /* ───────── 關於 ───────── */
 .two{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
 .en{font:900 clamp(2rem,4vw,2.8rem)/1.2 var(--font-brush);letter-spacing:.1em}
-.sub{color:var(--clay);font-weight:700;margin:.2em 0 1em}
+.sub{color:var(--clay-d,#7d3519);font-weight:700;margin:.2em 0 1em}
 .two p+p{margin-top:.9em}
 .gq{display:flex;gap:22px;align-items:center;margin-top:44px;padding:22px 26px;position:relative;isolation:isolate}
 .gq::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(244,239,227,.78);box-shadow:inset 0 0 0 3.5px var(--ink);filter:url(#jq-rough);border-radius:6px 20px 8px 22px/22px 8px 20px 6px}
@@ -132,12 +132,12 @@ p{margin:0}
 .news-list>a{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:.95rem .2rem;border-bottom:3.5px dotted rgba(29,26,23,.35);text-decoration:none;transition:transform .15s,background .15s}
 .news-list>a:hover{transform:translateX(5px);background:rgba(223,164,58,.18)}
 .news-list>a:not([href]){cursor:default}
-.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:.6rem}.cal-nav h3{margin:0}.cal-nav button{font:inherit;font-weight:700;border:0;background:none;cursor:pointer;color:inherit;padding:.2rem .6rem;border-radius:8px}.cal-nav button:hover{background:rgba(29,26,23,.12)}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:.6rem}.cal-nav h3{margin:0}.cal-nav button{font:inherit;font-size:1.4rem;font-weight:700;border:0;background:none;cursor:pointer;color:inherit;min-width:44px;min-height:44px;padding:0 .6rem;border-radius:8px}.cal-nav button:hover{background:rgba(29,26,23,.12)}
 .newsdlg{border:0;border-radius:14px;padding:1.4rem 1.6rem;max-width:min(32rem,92vw);background:#f6f2e7;color:#1d1a17;box-shadow:0 10px 40px rgba(0,0,0,.35);position:fixed}
 .newsdlg::backdrop{background:rgba(29,26,23,.55)}
 .newsdlg h3{margin:.3rem 0 .8rem;font-size:1.3rem}.nd-meta{margin:0;font-size:.9rem;opacity:.85}
 .nd-body{white-space:pre-wrap;line-height:1.8;margin:0 0 1rem}.nd-body:empty::before{content:"詳細內容即將公布。";opacity:.6}
-.nd-x{position:absolute;z-index:2;top:.4rem;right:.7rem;border:0;background:none;font-size:1.8rem;line-height:1;cursor:pointer;color:inherit}
+.nd-x{position:absolute;z-index:2;top:.2rem;right:.3rem;min-width:44px;min-height:44px;border:0;background:none;font-size:1.8rem;line-height:1;cursor:pointer;color:inherit}
 .nd-link{display:inline-block;padding:.5rem 1.1rem;border-radius:99px;background:#1d1a17;color:#efe6d2;text-decoration:none;font-weight:700}
 .news-list a{cursor:pointer}.cal-list .nd-open{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline dotted;cursor:pointer;text-align:left}
 .new-badge{display:inline-block;margin-left:.45em;padding:.05em .45em;border-radius:99px;background:var(--red,#bf3f33);color:#fbf1dc;font:900 .62rem/1.5 var(--font-body,inherit);letter-spacing:.06em;vertical-align:.15em;animation:newpulse 2s ease-in-out infinite}
@@ -214,16 +214,27 @@ footer{background:#eadfc3 url(jq/backgrounds/plain-bg1-linen.webp) center/cover;
 .jq-grass{--grass:var(--green-d);margin-top:-1px;height:auto;aspect-ratio:1440/200}
 .totop{position:fixed;right:20px;bottom:20px;z-index:40}
 
+/* ───────── 審視後補強（DESIGN.md） ───────── */
+.jq-dl>div[hidden],.jq-tl:empty{display:none}
+.jq-day.is-event,.jq-day.is-notice,.jq-day.is-daily{cursor:pointer}
+.jq-day[tabindex]:focus-visible{outline:3px dashed var(--clay);outline-offset:1px}
+.diary-empty{opacity:.8}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
 @media(max-width:1100px){.tour-cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){
   .hero .grid,.two,.news,.tour-body{grid-template-columns:1fr}
   .tour-cards,.info{grid-template-columns:1fr}
   .gong,.steps{grid-template-columns:repeat(2,1fr)}
-  .diary article{grid-template-columns:1fr}
+  .diary article{grid-template-columns:1fr;gap:14px}
+  .diary .ph{max-width:300px}
   .gq{flex-direction:column;align-items:flex-start}
   .nav .jq-btn{margin-left:0}
 }
-@media(max-width:520px){.gong,.steps{grid-template-columns:1fr}.top .wrap{justify-content:center}}
+@media(max-width:520px){.gong{grid-template-columns:1fr}.steps{gap:22px 16px}.top .wrap{justify-content:center}.cal{padding:16px 12px 14px}.cal-nav h3{font-size:1.1rem}.sec{padding:80px 0 68px}}
+@media(max-width:360px){.steps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -302,14 +313,11 @@ footer{background:#eadfc3 url(jq/backgrounds/plain-bg1-linen.webp) center/cover;
     <div class="sh"><h2 id="news-h">最新消息</h2><span>NEWS</span></div>
     <div class="news">
       <div class="news-list" id="newslist">
-        <a href="#"><time>[日期]</time><span class="jq-tag jq-tag--notice"><i class="jq-ico tag-ico i-bird"></i> 公告</span><b>[消息標題]</b></a>
-        <a href="#"><time>[日期]</time><span class="jq-tag jq-tag--event"><i class="jq-ico tag-ico i-fire"></i> 活動</span><b>[消息標題]</b></a>
-        <a href="#"><time>[日期]</time><span class="jq-tag jq-tag--daily"><i class="jq-ico tag-ico i-millet"></i> 日常</span><b>[消息標題]</b></a>
-        <a href="#"><time>[日期]</time><span class="jq-tag jq-tag--notice"><i class="jq-ico tag-ico i-bird"></i> 公告</span><b>[消息標題]</b></a>
+        <p>最新消息即將公布。</p>
       </div>
       <div class="cal">
         <div class="cal-nav"><button type="button" id="calprev" aria-label="上個月">‹</button><h3 id="calh">活動月曆</h3><button type="button" id="calnext" aria-label="下個月">›</button></div>
-        <div class="jq-cal" id="cal" role="grid" aria-label="活動月曆"></div>
+        <div class="jq-cal" id="cal" role="group" aria-label="活動月曆"></div>
         <p class="note" id="calnote"><span class="jq-day is-event" style="display:inline-grid;width:1.3rem;vertical-align:middle" aria-hidden="true"></span> 活動、公告將標示於此</p>
       </div>
     </div>
@@ -374,11 +382,9 @@ footer{background:#eadfc3 url(jq/backgrounds/plain-bg1-linen.webp) center/cover;
   <div class="wrap">
     <div class="sh"><h2 id="diary-h">計畫日常</h2><span>DIARY</span></div>
     <p class="lead">先看看，大家在基地做些什麼。</p>
-    <ul class="jq-tl diary" id="diarylist">
-      <li><article><div class="ph">[放入照片]</div><div><p class="meta">[日期]　<span class="jq-tag jq-tag--daily">山林</span></p><h3>造林地踏查心得</h3><p>[文章摘要]</p></div></article></li>
-      <li><article><div class="ph">[放入照片]</div><div><p class="meta">[日期]　<span class="jq-tag jq-tag--daily">山林</span></p><h3>山林踏查：啦里吧山三角點</h3><p>[文章摘要]</p></div></article></li>
-      <li><article><div class="ph">[放入照片]</div><div><p class="meta">[日期]　<span class="jq-tag jq-tag--gold">參訪</span></p><h3>南迴協會「嘉谷德灣園區」參訪行程</h3><p>[文章摘要]</p></div></article></li>
-    </ul>
+    <ul class="jq-tl diary" id="diarylist"></ul>
+    <p class="diary-empty" id="diaryempty" hidden>計畫日常即將更新，敬請期待。</p>
+    
   </div>
 </section>
 
@@ -392,12 +398,12 @@ footer{background:#eadfc3 url(jq/backgrounds/plain-bg1-linen.webp) center/cover;
       <div class="jq-step"><span class="jq-step__no">3</span><b>[繳費方式]</b><span>[付款期限與取消規則]</span><span class="jq-ico i-coin"></span></div>
       <div class="jq-step"><span class="jq-step__no">4</span><b>出發前通知</b><span>集合時間、交通與行前須知。</span><span class="jq-ico i-bell"></span></div>
     </div>
-    <div class="info">
+    <div class="info" id="contact">
       <div><h3><span class="jq-ico i-pin"></span>基地位置</h3><p>地圖座標：<span id="coord">22.478499, 120.912261</span>（台東縣達仁鄉台坂村）</p><p>交通方式：[自駕、火車轉接駁等說明]</p><a class="jq-link" href="https://maps.app.goo.gl/QJ3E6f3ZwiHrjTTm6" target="_blank" rel="noopener">在 Google 地圖開啟 <span class="jq-ico i-external"></span></a></div>
       <div><h3><span class="jq-ico i-basket"></span>行前小提醒</h3><p>山林踏查建議穿著排汗衣物與止滑鞋，攜帶飲水與防曬用品，並依天氣準備雨具。</p><p>進入部落前的禮儀說明：[請由部落填寫]</p></div>
       <div><h3><span class="jq-ico i-chat"></span>聯絡我們</h3><p>LINE：[LINE ID]</p><p>電話：[電話]</p><p>信箱：[信箱]</p></div>
     </div>
-    <div class="row" style="justify-content:center;margin-top:44px"><a class="jq-btn jq-btn--red" href="#top">我要報名 <span class="jq-ico i-arrow-right"></span></a></div>
+    <div class="row" style="justify-content:center;margin-top:44px"><a class="jq-btn jq-btn--red" href="#contact">我要報名 <span class="jq-ico i-arrow-right"></span></a></div>
   </div>
 </section>
 </main>
@@ -429,14 +435,16 @@ function showTour(i){
   cards.forEach((c,k)=>c.setAttribute('aria-pressed',k===i));
   document.getElementById('tname').textContent=t.name;
   document.getElementById('tsum').textContent=t.sum||'';
-  document.getElementById('tsteps').innerHTML=(t.steps||[]).map(x=>'<li><b>'+esc(x.time||'[時間]')+'</b>　'+esc(x.text)+'</li>').join('');
-  setdd('t-duration',t.duration,'[時長]');setdd('t-people',t.people,'[人數]');setdd('t-audience',t.audience,'[適合對象]');
-  setdd('t-meet',t.meet,'啦里吧部落基地');setdd('t-fee',t.fee,'[費用]');
+  document.getElementById('tsteps').innerHTML=(t.steps||[]).filter(x=>x&&x.text).map(x=>'<li>'+(x.time?'<b>'+esc(x.time)+'</b>　':'')+esc(x.text)+'</li>').join('');
+  /* 沒填的欄位不顯示，避免出現空白或 [費用] 之類的字 */
+  setrow('t-duration',t.duration);setrow('t-people',t.people);setrow('t-audience',t.audience);
+  setrow('t-meet',t.meet||'啦里吧部落基地');setrow('t-fee',t.fee);
   const hl=(t.highlights||[]).filter(x=>x&&(x.title||x.text)),tp=(t.tips||[]).filter(Boolean);
   document.getElementById('textra').innerHTML=
     (hl.length?'<h4>行程亮點</h4><ul>'+hl.map(x=>'<li>'+(x.title?'<b>'+esc(x.title)+'</b>：':'')+esc(x.text)+'</li>').join('')+'</ul>':'')+
     (tp.length?'<h4>行前提醒</h4><ul>'+tp.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'');
 }
+function setrow(id,v){const e=document.getElementById(id);e.textContent=v||'';e.parentNode.hidden=!v}
 cards.forEach(c=>c.addEventListener('click',()=>showTour(+c.dataset.i)));
 showTour(0);
 load('tours').then(a=>{if(!a||!a.length)return;TOURS=a;
@@ -479,8 +487,9 @@ load('news').then(a=>{if(!a)return;
 const DC={'山林':['trail','#dce9c8','daily'],'造林':['tree','#dce9c8','daily'],'溪流':['stream','#d6e4ec','daily'],'工作坊':['bag','#f4e4b0','gold'],'參訪':['visit','#f2d9cb','gold'],
   '文化體驗':['fire','#d6e4ec','gold'],'歌舞':['dance','#f4e4b0','gold'],'共食':['gong-xiang','#f2d9cb','gold'],'日常':['millet','#dce9c8','daily']};
 const ICONS=['trail','mountain','tree','stream','craft','bag','basket','beads','visit','fire','hearth','dance','noseflute','acacia','gong-xiang','cinavu','pot','millet','taro','ginger','bamboo','boar','bird','house','gong-xue','gong-zuo','gong-chuang'];
-load('diary').then(a=>{if(!a)return;
+load('diary').then(a=>{
   const el=document.getElementById('diarylist');
+  document.getElementById('diaryempty').hidden=!!(a&&a.length);if(!a)return;
   a.sort((x,y)=>String(y.date||'').localeCompare(String(x.date||'')));
   el.innerHTML=a.map(n=>{
     const t=DC[n.tag]?n.tag:'日常',c=DC[t],ico=ICONS.includes(n.icon)?n.icon:c[0];
@@ -510,10 +519,11 @@ function drawCal(){
     let c='jq-day'+(dow===0?' is-sun':''),t='';
     if(L){const top=L.slice().sort((a,b)=>PRI[a.type]-PRI[b.type])[0];
       c+=' '+CLS[top.type]+(L.some(x=>x.nw)?' has-new':'');
-      t=' title="'+esc(L.map(x=>x.type+'：'+x.title).join('\n'))+'"'}
+      const lbl=esc(L.map(x=>x.type+'：'+x.title).join('\n'));
+      t=' title="'+lbl+'" tabindex="0" role="button" aria-label="'+cm+' 月 '+d+' 日，'+lbl+'" data-k="'+CAL.indexOf(L[0])+'"'}
     h+='<span class="'+c+'"'+t+'>'+d+'</span>'}
   document.getElementById('cal').innerHTML=h;
-  document.getElementById('calh').textContent=cy+' 年 '+cm+' 月 活動月曆';
+  document.getElementById('calh').textContent=cy+' 年 '+cm+' 月';
   const lg='<p class="cal-legend"><span class="lg lg--event"></span>活動<span class="lg lg--notice"></span>公告<span class="lg lg--daily"></span>日常<span class="new-badge">NEW</span>近期新增</p>';
   document.getElementById('calnote').innerHTML=lg+(ev.length?'<ul class="cal-list">'+ev.map(x=>{
     const t=esc(x.title)+(x.note?'（'+esc(x.note)+'）':'');
@@ -522,9 +532,21 @@ function drawCal(){
 }
 const mv=n=>{cm+=n;if(cm<1){cm=12;cy--}if(cm>12){cm=1;cy++}drawCal()};
 document.getElementById('calnote').onclick=e=>{const t=e.target.closest('.nd-open');if(t){const x=CAL[+t.dataset.k];openDetail(Object.assign({},x.src,{type:x.type,date:x.src.date}))}};
+const calOpen=e=>{const t=e.target.closest('[data-k]');if(!t)return;
+  if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault()}
+  const x=CAL[+t.dataset.k];if(x)openDetail(Object.assign({},x.src,{type:x.type,date:x.src.date}))};
+document.getElementById('cal').addEventListener('click',calOpen);document.getElementById('cal').addEventListener('keydown',calOpen);
 document.getElementById('calprev').onclick=()=>mv(-1);document.getElementById('calnext').onclick=()=>mv(1);
 drawCal();
 load('events').then(a=>{window.__evLoaded=true;EVENTS=a||[];mergeCal()});
+
+/* 選單標示目前所在區塊 */
+const navA=[...document.querySelectorAll('.jq-navtop')];
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
+  navA.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('is-current',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})})},{rootMargin:'-45% 0px -50% 0px'});
+  navA.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)})}
+/* 減少動態偏好：主視覺影片不自動播放 */
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){const v=document.querySelector('.hero video');if(v){v.removeAttribute('autoplay');v.pause()}}
 </script>
 </body>
 </html>
