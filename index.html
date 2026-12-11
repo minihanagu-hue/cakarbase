@@ -261,6 +261,7 @@ footer{background:#eadfc3 url(jq/backgrounds/plain-bg1-linen.webp) center/cover;
       <a class="jq-navtop" href="#tours"><span class="jq-ico i-trail"></span>遊程體驗</a>
       <a class="jq-navtop" href="#gong"><span class="jq-ico i-gong-xiang"></span>四個「共」</a>
       <a class="jq-navtop" href="#diary"><span class="jq-ico i-millet"></span>計畫日常</a>
+      <a class="jq-navtop" href="jobs/"><span class="jq-ico i-gong-zuo"></span>徵才</a>
       <a class="jq-btn jq-btn--cream" href="#join">我要報名</a>
     </nav>
   </div>
@@ -549,7 +550,7 @@ load('events').then(a=>{window.__evLoaded=true;EVENTS=a||[];mergeCal()});
 const navA=[...document.querySelectorAll('.jq-navtop')];
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
   navA.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('is-current',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})})},{rootMargin:'-45% 0px -50% 0px'});
-  navA.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)})}
+  navA.forEach(a=>{const h=a.getAttribute('href');const s=h.startsWith('#')&&document.querySelector(h);if(s)io.observe(s)})}
 /* 減少動態偏好：主視覺影片不自動播放 */
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){const v=document.querySelector('.hero video');if(v){v.removeAttribute('autoplay');v.pause()}}
 </script>
