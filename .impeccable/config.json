@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "recruit-post/index.html"
+        ],
+        "createdAt": "2026-12-11T09:25:19.974Z",
+        "reason": "Fixed 1080x1350 poster canvas; all text is absolutely positioned well inside the edges, so wrapper padding is irrelevant"
+      }
+    ]
+  }
+}
